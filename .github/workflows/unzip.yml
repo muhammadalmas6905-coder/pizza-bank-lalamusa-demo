@@ -1,0 +1,36 @@
+name: Unzip site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to root
+        run: |
+          python3 - << 'PY'
+          import zipfile, shutil, pathlib
+          zips=list(pathlib.Path('.').glob('*.zip'))
+          dest=pathlib.Path('/tmp/site')
+          for z in zips:
+              with zipfile.ZipFile(z) as f:
+                  f.extractall(dest)
+          src=dest
+          if not (src/'index.html').exists():
+              cands=sorted(src.rglob('index.html'), key=lambda p: len(p.parts))
+              if cands:
+                  src=cands[0].parent
+          for p in src.rglob('*'):
+              if p.is_file() and '__MACOSX' not in p.parts:
+                  d=pathlib.Path('.')/p.relative_to(src)
+                  d.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(p,d)
+          for z in zips:
+              z.unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract site files to root" || echo "nothing to commit"
+          git push
