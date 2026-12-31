@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Bank — Lalamusa Branch (Demo)</title><meta name="description" content="Demo branch page for Pizza Bank Lalamusa, GT Road near Al-Haleel. Party lounge, kids play area. UAN 0304-1112188.">
+<style>
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Archivo,system-ui,sans-serif;background:#fff8ec;color:#1d0f08;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.demo{background:#111;color:#ffd23f;text-align:center;font-weight:800;letter-spacing:.14em;font-size:12px;padding:9px 12px;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 5vw;background:#c8102e;color:#fff}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.03em;line-height:.9}.logo span{color:#ffd23f}.logo small{display:block;font-size:11px;letter-spacing:.28em;margin-top:4px}
+.call{background:#ffd23f;color:#1d0f08;font-weight:900;padding:11px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+.hero{background:#c8102e;color:#fff;padding:8px 5vw 0;position:relative;overflow:hidden}
+.kicker{font-weight:800;letter-spacing:.22em;font-size:12px;color:#ffd23f;text-transform:uppercase}
+h1{font-size:clamp(58px,15vw,168px);line-height:.82;letter-spacing:-.045em;font-weight:900;text-transform:uppercase;margin:10px 0 4px}
+h1 em{font-style:normal;color:#ffd23f;-webkit-text-stroke:2px #ffd23f;color:transparent}
+.sub{font-size:clamp(17px,2.4vw,24px);font-weight:700;max-width:620px;line-height:1.35}
+.sub b{color:#ffd23f}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}
+.btn{font-weight:900;padding:15px 22px;border-radius:999px;font-size:16px}
+.wa{background:#22a85a;color:#fff}.tel{background:#fff;color:#c8102e}
+.heroimg{max-width:none;margin:0 -5vw;height:min(52vw,520px);object-fit:cover;width:calc(100% + 10vw)}
+.strip{background:#ffd23f;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:13px 5vw;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px}
+section{padding:56px 5vw}
+h2{font-size:clamp(38px,7vw,76px);line-height:.9;letter-spacing:-.035em;text-transform:uppercase;font-weight:900}
+h2 span{color:#c8102e}.lead{font-size:18px;line-height:1.5;max-width:680px;margin-top:14px;font-weight:600;color:#4a3428}
+.menu{border-top:4px solid #1d0f08;margin-top:30px}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:20px 4px;border-bottom:2px solid #e8d9bd}
+.num{font-weight:900;color:#c8102e;font-size:20px}.row h3{font-size:clamp(24px,4.5vw,42px);letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.row p{color:#6b5040;font-weight:600;margin-top:5px}.tag{font-weight:900;font-size:12px;letter-spacing:.12em;background:#1d0f08;color:#ffd23f;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.note{margin-top:16px;font-weight:800;background:#ffe9b8;padding:14px 16px;border-radius:14px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.split img{border-radius:22px;height:100%;min-height:320px;object-fit:cover;width:100%}
+.fac{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px}
+.fac li{font-size:20px;font-weight:800;border-left:8px solid #ffd23f;padding-left:14px;line-height:1.3}
+.fac small{display:block;font-size:15px;color:#6b5040;font-weight:600;margin-top:3px}
+.dark{background:#1d0f08;color:#fff}.dark .lead{color:#e8d9bd}.dark h2 span{color:#ffd23f}
+.qrwrap{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center}
+.qrbox{background:#fff;color:#1d0f08;border-radius:22px;padding:20px;text-align:center;transform:rotate(2deg)}
+.qrbox img{width:210px;height:210px}.qrbox b{display:block;margin-top:10px}
+.price{font-size:clamp(54px,9vw,96px);font-weight:900;color:#ffd23f;line-height:1;letter-spacing:-.03em}
+.visit{background:#c8102e;color:#fff}.visit .lead{color:#ffe9b8}
+.biguan{font-size:clamp(34px,8vw,84px);font-weight:900;letter-spacing:-.02em;margin:18px 0;line-height:1}
+footer{padding:28px 5vw 96px;font-weight:600;color:#6b5040;line-height:1.6;font-size:14px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:9}
+.sticky a{text-align:center;font-weight:900;padding:16px 4px;white-space:nowrap;border-radius:999px;box-shadow:0 10px 28px #0004;font-size:14px}
+.s-wa{background:#22a85a;color:#fff}.s-tel{background:#ffd23f;color:#1d0f08}
+@media(min-width:900px){.sticky{display:none}footer{padding-bottom:36px}}
+@media(max-width:720px){.split,.qrwrap{grid-template-columns:1fr}.qrbox{justify-self:start}.row{grid-template-columns:42px 1fr}.tag{grid-column:2;justify-self:start}.call{font-size:13px;padding:10px 12px}.logo{font-size:18px;white-space:nowrap}header{padding:14px 3vw;gap:8px}.call{font-size:12px;padding:9px 10px}}
+</style></head><body>
+<div class="demo">Demo Page — Lalamusa Branch Concept</div>
+<header><div class="logo">PIZZA <span>BANK</span><small>LALAMUSA BRANCH</small></div><a class="call" href="tel:03041112188">☎ 0304-1112188</a></header>
+
+<div class="hero">
+<p class="kicker">GT Road, Lalamusa — Near Al-Haleel</p>
+<h1>Bhook<br><em>Lagi</em><br>Hai?</h1>
+<p class="sub">Garam, cheesy pizza — <b>family ke saath</b> ya ghar par order. Party lounge aur kids play area bhi hai, bachay khush, sab khush.</p>
+<div class="cta"><a class="btn wa" href="https://wa.me/923041112188?text=Assalamualaikum!%20Pizza%20Bank%20Lalamusa%20se%20order%20karna%20hai." target="_blank" rel="noopener">WhatsApp Order (Demo)</a><a class="btn tel" href="tel:03041112188">Call: 0304-1112188</a></div>
+<img class="heroimg" src="assets/pizza.jpg" alt="Cheesy pizza">
+</div>
+<div class="strip"><span>🍕 Pizza</span><span>🍔 Burgers</span><span>🍟 Fries</span><span>🥤 Drinks</span><span>🎉 Party Lounge</span><span>🧒 Kids Play Area</span></div>
+
+<section id="menu">
+<h2>Menu <span>Categories</span></h2>
+<p class="lead">Jo dil kare, order karein. Har category branch par fresh banti hai.</p>
+<div class="menu">
+<div class="row"><div class="num">01</div><div><h3>Pizza</h3><p>Cheesy, loaded, family size tak — sab ke liye.</p></div><div class="tag">MOST LOVED</div></div>
+<div class="row"><div class="num">02</div><div><h3>Burgers</h3><p>Crispy aur juicy — bachon aur baron, dono ki pasand.</p></div><div class="tag">FRESH</div></div>
+<div class="row"><div class="num">03</div><div><h3>Fries</h3><p>Golden, crispy — pizza ke saath perfect jodi.</p></div><div class="tag">SIDE</div></div>
+<div class="row"><div class="num">04</div><div><h3>Drinks</h3><p>Thandi drinks, har meal ke saath.</p></div><div class="tag">CHILLED</div></div>
+</div>
+<p class="note">💡 Prices yahan nahi likhi — sahi price branch par ya call par confirm karein: <a href="tel:03041112188"><u>0304-1112188</u></a></p>
+</section>
+
+<section>
+<div class="split">
+<div><h2>Family <span>Ke Liye</span> Jagah</h2>
+<p class="lead">Sirf khana nahi — poora plan. Birthday ho ya family dinner, Lalamusa branch par sab ke liye jagah hai.</p>
+<ul class="fac">
+<li>🎉 Party Lounge<small>Birthday aur family get-together ke liye alag jagah.</small></li>
+<li>🧒 Kids Play Area<small>Bachay khelein, baray araam se khayein.</small></li>
+<li>📍 GT Road, Near Al-Haleel<small>Lalamusa mein asaan pohanch — GT Road par hi hai.</small></li>
+</ul></div>
+<img src="assets/burger.jpg" alt="Burger">
+</div>
+</section>
+
+<section class="dark">
+<div class="qrwrap">
+<div><p class="kicker">Year-End Mega Discount</p><h2>QR Menu<br><span>Sirf</span></h2><p class="price">Rs 500</p>
+<p class="lead">Table par QR scan karein, poora menu phone par khul jaye — print ki tension khatam. Ye offer demo page ke saath hai, tafseel call par confirm karein.</p>
+<div class="cta"><a class="btn wa" href="https://wa.me/923041112188?text=Assalamualaikum!%20QR%20menu%20Rs%20500%20offer%20ki%20tafseel%20chahiye." target="_blank" rel="noopener">WhatsApp Par Poochain (Demo)</a></div></div>
+<div class="qrbox"><img src="assets/qr-menu-demo.png" alt="Demo QR code"><b>Scan karein — Demo QR</b></div>
+</div>
+</section>
+
+<section class="visit">
+<h2>Aaj Hi <span style="color:#ffd23f">Order</span> Karein</h2>
+<p class="lead">Pizza Bank — Lalamusa Branch<br>GT Road, near Al-Haleel, Lalamusa</p>
+<p class="biguan">0304-1112188</p>
+<div class="cta"><a class="btn wa" href="https://wa.me/923041112188?text=Assalamualaikum!%20Pizza%20Bank%20Lalamusa%20se%20order%20karna%20hai." target="_blank" rel="noopener">WhatsApp Order (Demo)</a><a class="btn tel" href="tel:03041112188">Call Karein</a></div>
+</section>
+
+<footer>
+<b>DEMO:</b> Ye Pizza Bank ki <b>Lalamusa branch</b> ke liye banaya gaya ek demo page hai. Pizza Bank chain ki apni official website alag hai — ye page us ki jagah nahi hai.<br>
+Menu ki prices branch par confirm karein. Photos demo ke liye hain.
+</footer>
+<div class="sticky"><a class="s-wa" href="https://wa.me/923041112188" target="_blank" rel="noopener">WhatsApp Order</a><a class="s-tel" href="tel:03041112188">☎ 0304-1112188</a></div>
+</body></html>
